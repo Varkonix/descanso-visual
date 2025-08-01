@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Fondo circular -->
+  <circle cx="256" cy="256" r="256" fill="#6650a4"/>
+  
+  <!-- Ojo estilizado -->
+  <ellipse cx="256" cy="256" rx="130" ry="80" fill="white" stroke="#4a3a78" stroke-width="10"/>
+  <circle cx="256" cy="256" r="50" fill="#4a3a78"/>
+  <circle cx="280" cy="230" r="15" fill="white"/>
+  
+  <!-- Reloj/Temporizador alrededor del ojo -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="white" stroke-width="10" stroke-dasharray="25,15"/>
+  
+  <!-- Marcas de tiempo en el reloj -->
+  <line x1="256" y1="66" x2="256" y2="96" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <line x1="256" y1="416" x2="256" y2="446" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <line x1="66" y1="256" x2="96" y2="256" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <line x1="416" y1="256" x2="446" y2="256" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  
+  <!-- Manecilla del reloj -->
+  <line x1="256" y1="256" x2="256" y2="126" stroke="white" stroke-width="10" stroke-linecap="round"/>
+</svg>

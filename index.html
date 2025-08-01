@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descanso Visual</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6650a4">
+    <link rel="icon" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Descanso Visual</h1>
+        </header>
+        
+        <main>
+            <div class="timer-container">
+                <div class="timer" id="timer">00:20:00</div>
+                <div class="controls">
+                    <button id="startBtn" class="btn primary">Iniciar</button>
+                    <button id="pauseBtn" class="btn secondary" disabled>Pausar</button>
+                    <button id="resetBtn" class="btn secondary">Reiniciar</button>
+                </div>
+            </div>
+            
+            <div class="settings">
+                <h2>Configuración</h2>
+                <div class="setting-item time-setting">
+                    <label>Tiempo de trabajo:</label>
+                    <div class="time-inputs">
+                        <div class="time-input-group">
+                            <input type="number" id="workTimeHour" min="0" max="24" value="0">
+                            <span>h</span>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" id="workTimeMin" min="0" max="59" value="20">
+                            <span>min</span>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" id="workTimeSec" min="0" max="59" value="0">
+                            <span>seg</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-item time-setting">
+                    <label>Tiempo de descanso:</label>
+                    <div class="time-inputs">
+                        <div class="time-input-group">
+                            <input type="number" id="breakTimeHour" min="0" max="24" value="0">
+                            <span>h</span>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" id="breakTimeMin" min="0" max="59" value="5">
+                            <span>min</span>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" id="breakTimeSec" min="0" max="59" value="0">
+                            <span>seg</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-item checkbox">
+                    <input type="checkbox" id="notifications" checked>
+                    <label for="notifications">Notificaciones</label>
+                </div>
+                <div class="setting-item checkbox">
+                    <input type="checkbox" id="autoStart" checked>
+                    <label for="autoStart">Iniciar automáticamente los descansos</label>
+                </div>
+                <div class="setting-item checkbox">
+                    <input type="checkbox" id="loudSound" checked>
+                    <label for="loudSound">Sonido fuerte en segundo plano</label>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>Regla 20-20-20</h2>
+                <p>Cada 20 minutos, mira algo a 20 pies (6 metros) de distancia durante 20 segundos para reducir la fatiga visual.</p>
+                <div class="exercise-container">
+                    <h3>Ejercicios para los ojos durante el descanso:</h3>
+                    <ul>
+                        <li>Parpadea rápidamente durante 10 segundos</li>
+                        <li>Mira a lo lejos por la ventana</li>
+                        <li>Mueve los ojos en círculos 5 veces en cada dirección</li>
+                        <li>Frota tus palmas y cubre tus ojos por 10 segundos</li>
+                    </ul>
+                </div>
+                
+                <div class="mobile-instructions">
+                    <h3>Cómo usarla en tu móvil:</h3>
+                    <div class="platform-instructions">
+                        <div class="platform">
+                            <h4>Android:</h4>
+                            <ul>
+                                <li>Abre Chrome o tu navegador favorito</li>
+                                <li>Ve a la aplicación</li>
+                                <li>Toca los 3 puntos → "Agregar a pantalla de inicio"</li>
+                                <li>¡Ya tienes la app como si fuera nativa!</li>
+                            </ul>
+                        </div>
+                        <div class="platform">
+                            <h4>iOS:</h4>
+                            <ul>
+                                <li>Abre Safari</li>
+                                <li>Ve a la aplicación</li>
+                                <li>Toca el botón de compartir → "Agregar a pantalla de inicio"</li>
+                                <li>¡Listo! Funciona como una app real</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="features">
+                        <h4>🎯 Características móvil-friendly:</h4>
+                        <ul>
+                            <li>Sonidos: Funcionan perfectamente en ambos sistemas</li>
+                            <li>Vibración: El teléfono puede vibrar con las notificaciones</li>
+                            <li>Pantalla completa: Se ve como una app nativa</li>
+                            <li>Sin instalación: No necesitas descargar nada de las tiendas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2023 Descanso Visual - Cuida tus ojos</p>
+        </footer>
+    </div>
+    
+    <div id="breakModal" class="modal">
+        <div class="modal-content">
+            <h2>¡Tiempo de descanso!</h2>
+            <p>Toma un descanso de 20 segundos mirando algo a 6 metros de distancia.</p>
+            <div class="break-timer" id="breakTimer">20</div>
+            <div class="exercise-tip" id="exerciseTip">Parpadea rápidamente durante 10 segundos</div>
+            <button id="skipBreakBtn" class="btn secondary">Omitir</button>
+        </div>
+    </div>
+
+    <audio id="alertSound" src="notification.mp3" preload="auto"></audio>
+
+    <script src="app.js"></script>
+    <script>
+        // Registrar el Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registrado'))
+                .catch(err => console.log('Error al registrar Service Worker', err));
+        }
+    </script>
+</body>
+</html>
